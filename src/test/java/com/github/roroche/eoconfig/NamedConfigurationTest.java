@@ -23,9 +23,9 @@
  */
 package com.github.roroche.eoconfig;
 
+import com.github.roroche.eoconfig.matchers.HasSource;
 import org.cactoos.map.MapEntry;
 import org.hamcrest.MatcherAssert;
-import org.hamcrest.core.IsEqual;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -43,8 +43,8 @@ final class NamedConfigurationTest {
             new NamedConfiguration(
                 "defaults.properties",
                 new MapConfiguration(new MapEntry<>("key", "value"))
-            ).source(),
-            new IsEqual<>("defaults.properties")
+            ),
+            new HasSource("defaults.properties")
         );
     }
 }

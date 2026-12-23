@@ -25,12 +25,12 @@ package com.github.roroche.eoconfig;
 
 import com.github.roroche.eoconfig.matchers.HasConfiguration;
 import com.github.roroche.eoconfig.matchers.HasProperty;
+import com.github.roroche.eoconfig.matchers.HasSource;
 import com.github.roroche.eoconfig.matchers.IsEmptyProperties;
 import java.util.Properties;
 import org.cactoos.map.MapEntry;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.core.AllOf;
-import org.hamcrest.core.IsEqual;
 import org.hamcrest.core.IsNot;
 import org.junit.jupiter.api.Test;
 
@@ -75,8 +75,8 @@ final class MapConfigurationTest {
     void exposesSourceLabel() {
         MatcherAssert.assertThat(
             "A map configuration should expose source label",
-            new MapConfiguration(new MapEntry<>("key", "value")).source(),
-            new IsEqual<>("Map entries")
+            new MapConfiguration(new MapEntry<>("key", "value")),
+            new HasSource("Map entries")
         );
     }
 }

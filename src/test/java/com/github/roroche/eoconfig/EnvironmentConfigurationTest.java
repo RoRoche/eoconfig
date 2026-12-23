@@ -25,13 +25,13 @@ package com.github.roroche.eoconfig;
 
 import com.github.roroche.eoconfig.matchers.HasConfiguration;
 import com.github.roroche.eoconfig.matchers.HasProperty;
+import com.github.roroche.eoconfig.matchers.HasSource;
 import com.github.roroche.eoconfig.matchers.IsEmptyProperties;
 import java.util.Properties;
 import org.cactoos.list.ListOf;
 import org.cactoos.map.MapEntry;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.core.AllOf;
-import org.hamcrest.core.IsEqual;
 import org.hamcrest.core.IsNot;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -89,8 +89,8 @@ final class EnvironmentConfigurationTest {
     void exposesSourceLabel() {
         MatcherAssert.assertThat(
             "An environment configuration should expose source label",
-            new EnvironmentConfiguration("ENV_VAR").source(),
-            new IsEqual<>("Environment variables")
+            new EnvironmentConfiguration("ENV_VAR"),
+            new HasSource("Environment variables")
         );
     }
 
@@ -100,8 +100,8 @@ final class EnvironmentConfigurationTest {
             "A wrapped environment configuration should expose source label",
             new EnvironmentConfiguration(
                 new ConfigurationOf(Properties::new)
-            ).source(),
-            new IsEqual<>("Environment variables")
+            ),
+            new HasSource("Environment variables")
         );
     }
 }

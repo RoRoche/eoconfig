@@ -27,6 +27,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import com.github.roroche.eoconfig.matchers.HasConfiguration;
 import com.github.roroche.eoconfig.matchers.HasProperty;
+import com.github.roroche.eoconfig.matchers.HasSource;
 import com.github.roroche.eoconfig.matchers.IsEmptyProperties;
 import com.github.roroche.eoconfig.matchers.ThrowsException;
 import java.io.UncheckedIOException;
@@ -34,7 +35,6 @@ import java.util.Properties;
 import org.cactoos.io.ResourceOf;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.core.AllOf;
-import org.hamcrest.core.IsEqual;
 import org.hamcrest.core.IsNot;
 import org.hamcrest.core.StringContains;
 import org.junit.jupiter.api.Test;
@@ -92,8 +92,8 @@ final class YamlConfigurationTest {
     void exposesSourceLabel() {
         MatcherAssert.assertThat(
             "A yaml configuration should expose its source label",
-            new YamlConfiguration("application-properties.yml").source(),
-            new IsEqual<>("YAML resource 'application-properties.yml'")
+            new YamlConfiguration("application-properties.yml"),
+            new HasSource("YAML resource 'application-properties.yml'")
         );
     }
 
@@ -104,8 +104,8 @@ final class YamlConfigurationTest {
             new YamlConfiguration(
                 new ObjectMapper(new YAMLFactory()),
                 new ResourceOf("application-properties.yml")
-            ).source(),
-            new IsEqual<>("YAML content")
+            ),
+            new HasSource("YAML content")
         );
     }
 
@@ -115,8 +115,8 @@ final class YamlConfigurationTest {
             "A wrapped yaml configuration should expose source label",
             new YamlConfiguration(
                 new ConfigurationOf(Properties::new)
-            ).source(),
-            new IsEqual<>("Yaml configuration")
+            ),
+            new HasSource("Yaml configuration")
         );
     }
 }

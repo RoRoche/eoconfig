@@ -25,13 +25,13 @@ package com.github.roroche.eoconfig;
 
 import com.github.roroche.eoconfig.matchers.HasConfiguration;
 import com.github.roroche.eoconfig.matchers.HasProperty;
+import com.github.roroche.eoconfig.matchers.HasSource;
 import com.github.roroche.eoconfig.matchers.IsEmptyProperties;
 import com.github.roroche.eoconfig.matchers.ThrowsException;
 import com.typesafe.config.ConfigException;
 import com.typesafe.config.ConfigFactory;
 import java.util.Properties;
 import org.hamcrest.MatcherAssert;
-import org.hamcrest.core.IsEqual;
 import org.hamcrest.core.StringContains;
 import org.junit.jupiter.api.Test;
 
@@ -113,8 +113,8 @@ final class HoconConfigurationTest {
     void exposesContentSourceLabel() {
         MatcherAssert.assertThat(
             "A hocon configuration from content should expose source label",
-            new HoconConfiguration("app.name = test").source(),
-            new IsEqual<>("HOCON content")
+            new HoconConfiguration("app.name = test"),
+            new HasSource("HOCON content")
         );
     }
 
@@ -124,8 +124,8 @@ final class HoconConfigurationTest {
             "A hocon configuration from config should expose source label",
             new HoconConfiguration(
                 ConfigFactory.parseString("app.name = test").resolve()
-            ).source(),
-            new IsEqual<>("HOCON configuration")
+            ),
+            new HasSource("HOCON configuration")
         );
     }
 
@@ -135,8 +135,8 @@ final class HoconConfigurationTest {
             "A wrapped hocon configuration should expose source label",
             new HoconConfiguration(
                 new ConfigurationOf(Properties::new)
-            ).source(),
-            new IsEqual<>("Hocon configuration")
+            ),
+            new HasSource("Hocon configuration")
         );
     }
 }
