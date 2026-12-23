@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
-import org.cactoos.map.MapEntry;
+import org.cactoos.scalar.Unchecked;
 
 /**
  * Default {@link ConfigurationInspector} implementation.
@@ -56,7 +56,9 @@ public final class ConfigurationInspectorOf implements ConfigurationInspector {
 
     @Override
     public PropertyTrace trace(final String key) {
-        final List<Map.Entry<String, Properties>> lays = this.layers(this.conf);
+        final List<Map.Entry<String, Properties>> lays = new Unchecked<>(
+            new ConfigurationLayers(this.conf)
+        ).value();
         final List<PropertyOrigin> origins = new ArrayList<>(lays.size());
         for (final Map.Entry<String, Properties> layer : lays) {
             if (layer.getValue().containsKey(key)) {
@@ -87,7 +89,9 @@ public final class ConfigurationInspectorOf implements ConfigurationInspector {
     @Override
     public Map<String, PropertyTrace> traces() {
         final Set<String> keys = new LinkedHashSet<>();
-        for (final Map.Entry<String, Properties> layer : this.layers(this.conf)) {
+        for (final Map.Entry<String, Properties> layer : new Unchecked<>(
+            new ConfigurationLayers(this.conf)
+        ).value()) {
             keys.addAll(layer.getValue().stringPropertyNames());
         }
         final Map<String, PropertyTrace> traces = new LinkedHashMap<>();
@@ -95,27 +99,5 @@ public final class ConfigurationInspectorOf implements ConfigurationInspector {
             traces.put(key, this.trace(key));
         }
         return traces;
-    }
-
-    List<Map.Entry<String, Properties>> layers(final Configuration inspected) {
-        final List<Map.Entry<String, Properties>> layers = new ArrayList<>(1);
-        if (inspected instanceof CompositeConfiguration composite) {
-            layers.addAll(this.layers(composite.base()));
-            layers.addAll(this.layers(composite.override()));
-        } else {
-            final String source;
-            if (inspected instanceof SourcedConfiguration sourced) {
-                source = sourced.source();
-            } else {
-                source = inspected.getClass().getSimpleName();
-            }
-            layers.add(
-                new MapEntry<>(
-                    source,
-                    inspected.properties()
-                )
-            );
-        }
-        return layers;
     }
 }

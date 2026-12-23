@@ -26,6 +26,8 @@ package com.github.roroche.eoconfig.matchers;
 import com.github.roroche.eoconfig.PropertyOrigin;
 import com.github.roroche.eoconfig.PropertyTrace;
 import java.util.List;
+import org.cactoos.iterable.Mapped;
+import org.cactoos.list.ListOf;
 import org.hamcrest.Description;
 import org.hamcrest.TypeSafeMatcher;
 import org.hamcrest.core.IsEqual;
@@ -74,23 +76,27 @@ public final class HasPropertyTrace extends TypeSafeMatcher<PropertyTrace> {
         return new IsEqual<>(this.key).matches(item.key())
             && new IsEqual<>(this.effective.source()).matches(item.effective().source())
             && new IsEqual<>(this.effective.value()).matches(item.effective().value())
-            && this.matchesOverridden(item.overridden());
+            && new IsEqual<>(
+                new ListOf<>(
+                    new Mapped<>(
+                        (final PropertyOrigin origin) ->
+                            "%s=%s".formatted(origin.source(), origin.value()),
+                        this.overridden
+                    )
+                )
+            ).matches(
+                new ListOf<>(
+                    new Mapped<>(
+                        (final PropertyOrigin origin) ->
+                            "%s=%s".formatted(origin.source(), origin.value()),
+                        item.overridden()
+                    )
+                )
+            );
     }
 
     @Override
     public void describeTo(final Description description) {
         description.appendText("trace for key ").appendValue(this.key);
-    }
-
-    boolean matchesOverridden(final List<PropertyOrigin> actual) {
-        boolean matches = actual.size() == this.overridden.size();
-        for (int idx = 0; idx < actual.size() && matches; idx += 1) {
-            matches = matches
-                && new IsEqual<>(this.overridden.get(idx).source()).matches(
-                    actual.get(idx).source()
-                )
-                && new IsEqual<>(this.overridden.get(idx).value()).matches(actual.get(idx).value());
-        }
-        return matches;
     }
 }
