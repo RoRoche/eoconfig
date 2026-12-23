@@ -309,3 +309,4 @@ dist
 # Personal Mise overrides
 mise.local.toml
 mise.*.local.toml
+.repository-analysis/
