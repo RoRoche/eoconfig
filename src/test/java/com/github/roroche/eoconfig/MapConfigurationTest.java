@@ -30,6 +30,7 @@ import java.util.Properties;
 import org.cactoos.map.MapEntry;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.core.AllOf;
+import org.hamcrest.core.IsEqual;
 import org.hamcrest.core.IsNot;
 import org.junit.jupiter.api.Test;
 
@@ -67,6 +68,15 @@ final class MapConfigurationTest {
             new HasConfiguration(
                 new IsEmptyProperties()
             )
+        );
+    }
+
+    @Test
+    void exposesSourceLabel() {
+        MatcherAssert.assertThat(
+            "A map configuration should expose source label",
+            new MapConfiguration(new MapEntry<>("key", "value")).source(),
+            new IsEqual<>("Map entries")
         );
     }
 }

@@ -29,7 +29,9 @@ import com.github.roroche.eoconfig.matchers.IsEmptyProperties;
 import com.github.roroche.eoconfig.matchers.ThrowsException;
 import com.typesafe.config.ConfigException;
 import com.typesafe.config.ConfigFactory;
+import java.util.Properties;
 import org.hamcrest.MatcherAssert;
+import org.hamcrest.core.IsEqual;
 import org.hamcrest.core.StringContains;
 import org.junit.jupiter.api.Test;
 
@@ -104,6 +106,37 @@ final class HoconConfigurationTest {
                 ConfigException.class,
                 new StringContains("expecting a close parentheses ')' here, not: end of file")
             )
+        );
+    }
+
+    @Test
+    void exposesContentSourceLabel() {
+        MatcherAssert.assertThat(
+            "A hocon configuration from content should expose source label",
+            new HoconConfiguration("app.name = test").source(),
+            new IsEqual<>("HOCON content")
+        );
+    }
+
+    @Test
+    void exposesConfigSourceLabel() {
+        MatcherAssert.assertThat(
+            "A hocon configuration from config should expose source label",
+            new HoconConfiguration(
+                ConfigFactory.parseString("app.name = test").resolve()
+            ).source(),
+            new IsEqual<>("HOCON configuration")
+        );
+    }
+
+    @Test
+    void exposesDefaultSourceLabelWhenWrappingConfiguration() {
+        MatcherAssert.assertThat(
+            "A wrapped hocon configuration should expose source label",
+            new HoconConfiguration(
+                new ConfigurationOf(Properties::new)
+            ).source(),
+            new IsEqual<>("Hocon configuration")
         );
     }
 }

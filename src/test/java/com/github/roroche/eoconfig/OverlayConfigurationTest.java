@@ -30,6 +30,7 @@ import java.util.Properties;
 import org.cactoos.map.MapEntry;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.core.AllOf;
+import org.hamcrest.core.IsEqual;
 import org.hamcrest.core.IsNot;
 import org.junit.jupiter.api.Test;
 
@@ -73,6 +74,30 @@ final class OverlayConfigurationTest {
             new HasConfiguration(
                 new IsEmptyProperties()
             )
+        );
+    }
+
+    @Test
+    void exposesBaseLayer() {
+        MatcherAssert.assertThat(
+            "An overlay should expose base layer",
+            new OverlayConfiguration(
+                new MapConfiguration(new MapEntry<>("base", "a")),
+                new MapConfiguration(new MapEntry<>("override", "b"))
+            ).base().properties().getProperty("base"),
+            new IsEqual<>("a")
+        );
+    }
+
+    @Test
+    void exposesOverrideLayer() {
+        MatcherAssert.assertThat(
+            "An overlay should expose override layer",
+            new OverlayConfiguration(
+                new MapConfiguration(new MapEntry<>("base", "a")),
+                new MapConfiguration(new MapEntry<>("override", "b"))
+            ).override().properties().getProperty("override"),
+            new IsEqual<>("b")
         );
     }
 }

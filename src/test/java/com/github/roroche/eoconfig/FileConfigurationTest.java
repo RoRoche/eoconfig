@@ -27,8 +27,10 @@ import com.github.roroche.eoconfig.matchers.HasConfiguration;
 import com.github.roroche.eoconfig.matchers.HasProperty;
 import com.github.roroche.eoconfig.matchers.IsEmptyProperties;
 import com.github.roroche.eoconfig.matchers.ThrowsException;
+import java.util.Properties;
 import org.hamcrest.MatcherAssert;
 import org.hamcrest.core.AllOf;
+import org.hamcrest.core.IsEqual;
 import org.hamcrest.core.IsNot;
 import org.hamcrest.core.StringContains;
 import org.junit.jupiter.api.Test;
@@ -88,6 +90,26 @@ final class FileConfigurationTest {
                 IllegalArgumentException.class,
                 new StringContains("Malformed \\uxxxx encoding.")
             )
+        );
+    }
+
+    @Test
+    void exposesSourceLabel() {
+        MatcherAssert.assertThat(
+            "A file configuration should expose its source label",
+            new FileConfiguration("application-test.properties").source(),
+            new IsEqual<>("Classpath resource 'application-test.properties'")
+        );
+    }
+
+    @Test
+    void exposesDefaultSourceLabelWhenWrappingConfiguration() {
+        MatcherAssert.assertThat(
+            "A wrapped file configuration should expose default source label",
+            new FileConfiguration(
+                new ConfigurationOf(Properties::new)
+            ).source(),
+            new IsEqual<>("File configuration")
         );
     }
 }
