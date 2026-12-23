@@ -62,6 +62,9 @@ The YAML and HOCON adapters normalize external formats into flat string-based `P
 - **Lazy scalar transformations**: model conversions with Cactoos `Scalar`/`MapEnvelope`/`ScalarEnvelope`; use `Unchecked` or `Sticky` where evaluation boundaries matter.
 - **Config key flattening convention**: flatten nested YAML into dot-separated keys (`a.b.c`) before converting to `Properties`.
 - **Tests use custom Hamcrest matchers** (`HasConfiguration`, `HasProperty`, `ThrowsException`, `IsEmptyProperties`) instead of raw assertions; keep new tests consistent with this matcher style.
+- **Test style is strict**: write single-statement unit tests with one assertion per test (see https://www.yegor256.com/2017/05/17/single-statement-unit-tests.html). Do not use Arrange/Act/Assert templates.
+- **Quality target for test completeness**: for delivered changes, target full code coverage and full mutation score.
+- **Use Cactoos collections in tests and implementation**: prefer `new ListOf<>(...)` over `List.of(...)`.
 - **Environment-variable tests use System Stubs** (`@ExtendWith(SystemStubsExtension.class)` + `@SystemStub EnvironmentVariables`) and `ConfigurationWithEnvVars` helper for deterministic env setup.
 - **Namespace matters for null-safety checks**: NullAway uses `NullAway:AnnotatedPackages=com.github.roroche`; keep production code in this package tree unless you also change the build config.
 - **Local hooks and commit policy**:
