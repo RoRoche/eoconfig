@@ -43,7 +43,12 @@ import org.cactoos.io.ResourceOf;
  *
  * @since 0.0.1
  */
-public final class YamlConfiguration extends ConfigurationEnvelope {
+public final class YamlConfiguration extends ConfigurationEnvelope implements SourcedConfiguration {
+
+    /**
+     * Source label.
+     */
+    private final String label;
 
     /**
      * Secondary ctor.
@@ -53,6 +58,7 @@ public final class YamlConfiguration extends ConfigurationEnvelope {
      */
     public YamlConfiguration(final ObjectMapper mapper, final Input input) {
         this(
+            "YAML content",
             new MapConfiguration(
                 new FlattenedYaml(
                     new YamlMap(mapper, input)
@@ -68,8 +74,31 @@ public final class YamlConfiguration extends ConfigurationEnvelope {
      */
     public YamlConfiguration(final String resource) {
         this(
+            String.format("YAML resource '%s'", resource),
             new ObjectMapper(new YAMLFactory()),
             new ResourceOf(resource)
+        );
+    }
+
+    /**
+     * Secondary ctor.
+     *
+     * @param label Source label for diagnostics
+     * @param mapper The Jackson mapper to use
+     * @param input The Input to parse
+     */
+    public YamlConfiguration(
+        final String label,
+        final ObjectMapper mapper,
+        final Input input
+    ) {
+        this(
+            label,
+            new MapConfiguration(
+                new FlattenedYaml(
+                    new YamlMap(mapper, input)
+                )
+            )
         );
     }
 
@@ -79,6 +108,22 @@ public final class YamlConfiguration extends ConfigurationEnvelope {
      * @param origin The original {@link Configuration} to wrap
      */
     public YamlConfiguration(final Configuration origin) {
+        this("Yaml configuration", origin);
+    }
+
+    /**
+     * Primary ctor.
+     *
+     * @param label Source label for diagnostics
+     * @param origin The original {@link Configuration} to wrap
+     */
+    public YamlConfiguration(final String label, final Configuration origin) {
         super(origin);
+        this.label = label;
+    }
+
+    @Override
+    public String source() {
+        return this.label;
     }
 }

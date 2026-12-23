@@ -41,7 +41,12 @@ import java.util.Properties;
  *
  * @since 0.0.1
  */
-public final class FileConfiguration extends ConfigurationEnvelope {
+public final class FileConfiguration extends ConfigurationEnvelope implements SourcedConfiguration {
+
+    /**
+     * Source label.
+     */
+    private final String label;
 
     /**
      * Secondary constructor that loads properties from a file in the classpath.
@@ -51,6 +56,7 @@ public final class FileConfiguration extends ConfigurationEnvelope {
     @SuppressWarnings({"allfinal", "nullfree"})
     public FileConfiguration(final String name) {
         this(
+            String.format("Classpath resource '%s'", name),
             new ConfigurationOf(
                 () -> {
                     final Properties props = new Properties();
@@ -79,6 +85,22 @@ public final class FileConfiguration extends ConfigurationEnvelope {
      * @param origin The configuration to decorate
      */
     public FileConfiguration(final Configuration origin) {
+        this("File configuration", origin);
+    }
+
+    /**
+     * Primary constructor.
+     *
+     * @param label Source label for diagnostics
+     * @param origin The configuration to decorate
+     */
+    public FileConfiguration(final String label, final Configuration origin) {
         super(origin);
+        this.label = label;
+    }
+
+    @Override
+    public String source() {
+        return this.label;
     }
 }

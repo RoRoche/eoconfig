@@ -42,7 +42,13 @@ import org.cactoos.list.ListOf;
  *
  * @since 0.0.1
  */
-public final class EnvironmentConfiguration extends ConfigurationEnvelope {
+public final class EnvironmentConfiguration extends ConfigurationEnvelope
+    implements SourcedConfiguration {
+
+    /**
+     * Source label.
+     */
+    private final String label;
 
     /**
      * Secondary ctor.
@@ -51,6 +57,7 @@ public final class EnvironmentConfiguration extends ConfigurationEnvelope {
      */
     public EnvironmentConfiguration(final List<String> keys) {
         this(
+            "Environment variables",
             () -> keys.stream().filter(System.getenv()::containsKey).collect(
                 Properties::new,
                 (final Properties props, final String key) ->
@@ -75,6 +82,22 @@ public final class EnvironmentConfiguration extends ConfigurationEnvelope {
      * @param origin The configuration to decorate
      */
     public EnvironmentConfiguration(final Configuration origin) {
+        this("Environment variables", origin);
+    }
+
+    /**
+     * Primary constructor.
+     *
+     * @param label Source label for diagnostics
+     * @param origin The configuration to decorate
+     */
+    public EnvironmentConfiguration(final String label, final Configuration origin) {
         super(origin);
+        this.label = label;
+    }
+
+    @Override
+    public String source() {
+        return this.label;
     }
 }

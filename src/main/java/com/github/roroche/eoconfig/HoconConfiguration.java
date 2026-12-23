@@ -43,7 +43,13 @@ import com.typesafe.config.Config;
  *
  * @since 0.0.1
  */
-public final class HoconConfiguration extends ConfigurationEnvelope {
+public final class HoconConfiguration extends ConfigurationEnvelope
+    implements SourcedConfiguration {
+
+    /**
+     * Source label.
+     */
+    private final String label;
 
     /**
      * Secondary ctor.
@@ -51,7 +57,10 @@ public final class HoconConfiguration extends ConfigurationEnvelope {
      * @param config The HOCON configuration to load
      */
     public HoconConfiguration(final Config config) {
-        this(new ConfigurationOf(new HoconProperties(() -> config)));
+        this(
+            "HOCON configuration",
+            new ConfigurationOf(new HoconProperties(() -> config))
+        );
     }
 
     /**
@@ -60,7 +69,7 @@ public final class HoconConfiguration extends ConfigurationEnvelope {
      * @param content The HOCON configuration string to load
      */
     public HoconConfiguration(final String content) {
-        this(new ConfigurationOf(new HoconProperties(content)));
+        this("HOCON content", new ConfigurationOf(new HoconProperties(content)));
     }
 
     /**
@@ -69,6 +78,22 @@ public final class HoconConfiguration extends ConfigurationEnvelope {
      * @param origin The configuration to decorate
      */
     public HoconConfiguration(final Configuration origin) {
+        this("Hocon configuration", origin);
+    }
+
+    /**
+     * Primary constructor.
+     *
+     * @param label Source label for diagnostics
+     * @param origin The configuration to decorate
+     */
+    public HoconConfiguration(final String label, final Configuration origin) {
         super(origin);
+        this.label = label;
+    }
+
+    @Override
+    public String source() {
+        return this.label;
     }
 }

@@ -50,7 +50,18 @@ import org.cactoos.map.MapOf;
  *
  * @since 0.0.1
  */
-public final class OverlayConfiguration extends ConfigurationEnvelope {
+public final class OverlayConfiguration extends ConfigurationEnvelope
+    implements CompositeConfiguration {
+
+    /**
+     * Base configuration.
+     */
+    private final Configuration low;
+
+    /**
+     * Override configuration.
+     */
+    private final Configuration high;
 
     /**
      * Secondary ctor.
@@ -94,5 +105,17 @@ public final class OverlayConfiguration extends ConfigurationEnvelope {
                 return props;
             }
         );
+        this.low = base;
+        this.high = override;
+    }
+
+    @Override
+    public Configuration base() {
+        return this.low;
+    }
+
+    @Override
+    public Configuration override() {
+        return this.high;
     }
 }

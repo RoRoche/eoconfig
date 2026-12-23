@@ -48,7 +48,12 @@ import org.cactoos.map.MapOf;
  *
  * @since 0.0.1
  */
-public final class MapConfiguration extends ConfigurationEnvelope {
+public final class MapConfiguration extends ConfigurationEnvelope implements SourcedConfiguration {
+
+    /**
+     * Source label.
+     */
+    private final String label;
 
     /**
      * Secondary ctor.
@@ -56,7 +61,7 @@ public final class MapConfiguration extends ConfigurationEnvelope {
      * @param map The map of string keys and values to load
      */
     public MapConfiguration(final Map<String, String> map) {
-        this(new ConfigurationOf(new PropertiesOf(map)));
+        this("Map entries", new ConfigurationOf(new PropertiesOf(map)));
     }
 
     /**
@@ -75,6 +80,22 @@ public final class MapConfiguration extends ConfigurationEnvelope {
      * @param origin The configuration to decorate
      */
     public MapConfiguration(final Configuration origin) {
+        this("Map entries", origin);
+    }
+
+    /**
+     * Primary constructor.
+     *
+     * @param label Source label for diagnostics
+     * @param origin The configuration to decorate
+     */
+    public MapConfiguration(final String label, final Configuration origin) {
         super(origin);
+        this.label = label;
+    }
+
+    @Override
+    public String source() {
+        return this.label;
     }
 }
