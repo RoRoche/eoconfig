@@ -36,7 +36,7 @@ import org.cactoos.scalar.Unchecked;
 /**
  * Default {@link ConfigurationInspector} implementation.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 public final class ConfigurationInspectorOf implements ConfigurationInspector {
 

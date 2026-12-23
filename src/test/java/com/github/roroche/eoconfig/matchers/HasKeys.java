@@ -32,7 +32,7 @@ import org.hamcrest.TypeSafeMatcher;
  * A matcher for required keys in a map.
  *
  * @param <T> Value type
- * @since 0.0.6
+ * @since 0.0.5
  */
 public final class HasKeys<T> extends TypeSafeMatcher<Map<String, T>> {
 

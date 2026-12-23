@@ -32,7 +32,7 @@ import org.hamcrest.core.IsEqual;
 /**
  * A matcher for {@link SourcedConfiguration} source labels.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 public final class HasSource extends TypeSafeMatcher<SourcedConfiguration> {
 

@@ -26,7 +26,7 @@ package com.github.roroche.eoconfig;
 /**
  * A composed {@link Configuration} with a base layer and an override layer.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 public interface CompositeConfiguration extends Configuration {
 

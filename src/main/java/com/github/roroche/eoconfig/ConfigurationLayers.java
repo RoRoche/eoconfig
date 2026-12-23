@@ -34,7 +34,7 @@ import org.cactoos.scalar.Unchecked;
 /**
  * Resolved configuration layers for diagnostics.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 final class ConfigurationLayers implements Scalar<List<Map.Entry<String, Properties>>> {
 

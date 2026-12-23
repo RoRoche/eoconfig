@@ -31,7 +31,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Test case for {@link NamedConfiguration}.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 @SuppressWarnings("allpublic")
 final class NamedConfigurationTest {

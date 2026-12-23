@@ -28,7 +28,7 @@ import java.util.Map;
 /**
  * Inspector API for property origin diagnostics.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 public interface ConfigurationInspector {
 

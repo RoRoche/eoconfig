@@ -26,7 +26,7 @@ package com.github.roroche.eoconfig;
 /**
  * Source and value pair for a traced property.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 public interface PropertyOrigin {
 

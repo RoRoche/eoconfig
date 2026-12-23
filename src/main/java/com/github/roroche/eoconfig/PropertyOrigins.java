@@ -30,7 +30,7 @@ import org.cactoos.list.ListOf;
 /**
  * Immutable origins list.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 final class PropertyOrigins extends ListEnvelope<PropertyOrigin> {
 

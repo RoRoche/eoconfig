@@ -28,7 +28,7 @@ import java.util.List;
 /**
  * Trace details for one property across layered configurations.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 public interface PropertyTrace {
 

@@ -26,7 +26,7 @@ package com.github.roroche.eoconfig;
 /**
  * A {@link Configuration} that exposes a source label.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 public interface SourcedConfiguration extends Configuration {
 

@@ -28,7 +28,7 @@ import java.util.List;
 /**
  * Simple {@link PropertyTrace} implementation.
  *
- * @since 0.0.6
+ * @since 0.0.5
  */
 public final class PropertyTraceOf implements PropertyTrace {
 
