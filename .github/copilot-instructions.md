@@ -74,3 +74,12 @@ The YAML and HOCON adapters normalize external formats into flat string-based `P
 - **Qulice and JTCOP validations are explicit quality gates**: run them before finalizing Java changes, via `mise run lint:java` or directly with:
   - `mvn qulice:check`
   - `mvn jtcop:check`
+- **YouShallNotPass rules are mandatory**: keep code compliant with:
+  - `nullfree`
+  - `staticfree`
+  - `allfinal`
+  - `allpublic`
+  - `setterfree`
+  - `nomultiplereturn`
+  Verify with:
+  - `mvn youshallnotpass:youshallnotpass`
