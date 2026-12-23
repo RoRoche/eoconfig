@@ -71,6 +71,55 @@ Add the dependency to your project:
 - [`MapConfiguration`](https://javadoc.io/doc/com.github.roroche/eoconfig/latest/com/github/roroche/eoconfig/EnvironmentConfiguration.html) reads configuration from a `Map`.
 - [`OverlayConfiguration`](https://javadoc.io/doc/com.github.roroche/eoconfig/latest/com/github/roroche/eoconfig/OverlayConfiguration.html) composes two `Configuration` instances, giving precedence to the first one.
 - [`YamlConfiguration`](https://javadoc.io/doc/com.github.roroche/eoconfig/latest/com/github/roroche/eoconfig/YamlConfiguration.html) reads configuration from a YAML file.
+- [`ConfigurationInspectorOf`](https://javadoc.io/doc/com.github.roroche/eoconfig/latest/com/github/roroche/eoconfig/ConfigurationInspectorOf.html) traces effective property values and overridden origins across composed sources.
+
+### Configuration Inspector (prod-ready examples)
+
+Use the inspector to debug effective values in layered setups.
+
+```java
+Configuration cfg = new OverlayConfiguration(
+    new OverlayConfiguration(
+        new NamedConfiguration(
+            "defaults.properties",
+            new FileConfiguration("defaults.properties")
+        ),
+        new NamedConfiguration(
+            "application.yaml",
+            new YamlConfiguration("application.yml")
+        )
+    ),
+    new NamedConfiguration(
+        "Environment variables",
+        new EnvironmentConfiguration("bootstrap.servers", "client.id")
+    )
+);
+
+PropertyTrace trace = new ConfigurationInspectorOf(cfg).trace("bootstrap.servers");
+```
+
+`trace` gives:
+
+- effective source and value (`trace.effective().source()`, `trace.effective().value()`)
+- overridden sources in priority order (`trace.overridden()`)
+
+Typical output in production troubleshooting:
+
+```text
+Configuration Inspector
+bootstrap.servers=localhost:9092
+
+Effective source: Environment variables
+Overridden sources:
+- kafka.prod:9092 in application.yaml
+- localhost:29092 in defaults.properties
+```
+
+You can inspect all keys at once:
+
+```java
+Map<String, PropertyTrace> traces = new ConfigurationInspectorOf(cfg).traces();
+```
 
 ## 🤝 Contributing
 
