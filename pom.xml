@@ -43,6 +43,7 @@
     <hamcrest.version>3.0</hamcrest.version>
     <system-stubs-jupiter.version>2.1.8</system-stubs-jupiter.version>
     <jacoco.version>0.8.16</jacoco.version>
+    <youshallnotpass.offline>false</youshallnotpass.offline>
     <youshallnotpass.version>0.6.0</youshallnotpass.version>
     <jtcop.version>1.4.4</jtcop.version>
     <pitest.version>1.30.2</pitest.version>
@@ -285,7 +286,7 @@
         <artifactId>youshallnotpass-maven-plugin</artifactId>
         <version>${youshallnotpass.version}</version>
         <configuration>
-          <offline>false</offline>
+          <offline>${youshallnotpass.offline}</offline>
           <nullfree>
             <disabled>false</disabled>
             <threshold>0</threshold>
